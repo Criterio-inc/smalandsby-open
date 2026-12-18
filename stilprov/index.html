@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smålandsby stilprov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@500;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="app">
+  <div class="dekor" aria-hidden="true"></div>
+  <header class="fall">
+    <div class="fallnr">Fall 1</div>
+    <h1>Kvarnhjulet står still</h1>
+    <p class="ingress">Någon kilade fast kvarnhjulet under natten. Tre bybor var ute, var och en på sin plats och med ett eget föremål.</p>
+  </header>
+
+  <section class="misstankta" id="misstankta"></section>
+
+  <section class="rutnat-ram">
+    <table class="rutnat" id="rutnat"></table>
+  </section>
+
+  <section class="vittnen">
+    <div class="kort klart"><span class="nr">1</span><p>Den som bar åran var inte i kyrkan.</p></div>
+    <div class="kort klart"><span class="nr">2</span><p>Berglund gick direkt från körövningen ner till hamnen.</p></div>
+    <div class="kort aktivt"><span class="nr">3</span><p>Ek säger att brevkniven aldrig lämnade hennes väska.</p></div>
+  </section>
+
+  <nav class="verktyg">
+    <button class="vald" aria-label="Kryss">✕</button>
+    <button aria-label="Bock">✓</button>
+    <button aria-label="Ångra">↶</button>
+    <button class="peka">Peka ut</button>
+  </nav>
+</div>
+
+<script>
+const stil = new URLSearchParams(location.search).get('stil') || 'a';
+document.documentElement.dataset.stil = stil;
+
+const personer = [
+  { namn: 'Berglund', roll: 'kantor', har: '#6b4f3a', hy: '#e8c4a0', tröja: '#3d5a6c', frisyr: 'kort' },
+  { namn: 'Lund', roll: 'fiskhandlare', har: '#c9a066', hy: '#f0cfae', tröja: '#7a3b2e', frisyr: 'mössa' },
+  { namn: 'Ek', roll: 'bibliotekarie', har: '#2e2420', hy: '#d9a982', tröja: '#4f6b3a', frisyr: 'knut' },
+];
+
+function portratt(p) {
+  const frisyr = {
+    kort: `<path d="M22 30 Q22 14 40 13 Q58 14 58 30 Q52 22 40 22 Q28 22 22 30Z" fill="var(--har)"/>`,
+    mossa: `<path d="M20 30 Q20 10 40 10 Q60 10 60 30 Z" fill="var(--motiv-2)"/><rect x="18" y="27" width="44" height="6" rx="3" fill="var(--motiv-2)"/>`,
+    knut: `<circle cx="40" cy="11" r="7" fill="var(--har)"/><path d="M21 34 Q20 15 40 15 Q60 15 59 34 Q55 22 40 23 Q25 22 21 34Z" fill="var(--har)"/>`,
+  }[p.frisyr];
+  return `<svg viewBox="0 0 80 80" class="ansikte" style="--har:${p.har};--hy:${p.hy};--trja:${p.tröja}">
+    <path d="M10 80 Q12 56 40 54 Q68 56 70 80Z" fill="var(--trja)" class="kropp"/>
+    <rect x="34" y="44" width="12" height="12" fill="var(--hy)" class="hy"/>
+    <ellipse cx="40" cy="33" rx="17" ry="19" fill="var(--hy)" class="hy"/>
+    ${frisyr}
+    <circle cx="34" cy="34" r="1.8" class="oga"/><circle cx="46" cy="34" r="1.8" class="oga"/>
+    <path d="M36 43 Q40 45 44 43" class="mun" fill="none"/>
+  </svg>`;
+}
+
+document.getElementById('misstankta').innerHTML = personer.map(p => `
+  <figure class="person">${portratt(p)}<figcaption><b>${p.namn}</b><span>${p.roll}</span></figcaption></figure>`).join('');
+
+// Trappstegsrutnät: kolumner = platser + föremål, rader = misstänkta + föremål
+const platser = ['Kyrkan', 'Hamnen', 'Kvarnen'];
+const foremal = ['Ljusstake', 'Åra', 'Brevkniv'];
+const ikon = {
+  Kyrkan: '<path d="M12 2v4M10 4h4M6 22V11l6-5 6 5v11M10 22v-5h4v5" />',
+  Hamnen: '<path d="M12 3v15M8 7h8M5 13c0 4 3 7 7 7s7-3 7-7" /><circle cx="12" cy="4" r="1.5"/>',
+  Kvarnen: '<circle cx="12" cy="12" r="2"/><path d="M12 10V2l3 3M14 12h8l-3 3M12 14v8l-3-3M10 12H2l3-3" />',
+  Ljusstake: '<path d="M12 2c1 2 1 3 0 4-1-1-1-2 0-4zM10 7h4v9h-4zM7 20h10M12 16v4" />',
+  Åra: '<path d="M4 20 18 6M16 4l4 4-3 3-4-4z" />',
+  Brevkniv: '<path d="M5 19 17 7l2-4-4 2L3 17zM3 21l2-2" />',
+};
+const svg = n => `<svg viewBox="0 0 24 24" class="ikon"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ikon[n]}</g></svg>`;
+
+// Ifyllt läge efter ledtråd 1–2 och halva ledtråd 3: Berglund–Hamnen bockad, Åra–Kyrkan kryssad, Ek–Brevkniv bockad
+const lage = {
+  'Berglund|Hamnen': 'bock', 'Berglund|Kyrkan': 'kryss', 'Berglund|Kvarnen': 'kryss',
+  'Lund|Hamnen': 'kryss', 'Ek|Hamnen': 'kryss',
+  'Åra|Kyrkan': 'kryss',
+  'Ek|Brevkniv': 'bock', 'Ek|Ljusstake': 'kryss', 'Ek|Åra': 'kryss',
+  'Berglund|Brevkniv': 'kryss', 'Lund|Brevkniv': 'kryss',
+};
+const kol = [...platser, ...foremal];
+let html = `<tr><th class="hörn"></th>${kol.map((k, i) => `<th class="kolhuvud${i === 3 ? ' gräns' : ''}"><div>${svg(k)}<span>${k}</span></div></th>`).join('')}</tr>`;
+personer.forEach((p, r) => {
+  html += `<tr${r === 0 ? '' : ''}><th class="radhuvud">${p.namn}</th>${kol.map((k, i) => {
+    const v = lage[`${p.namn}|${k}`] || '';
+    return `<td class="cell ${v}${i === 3 ? ' gräns' : ''}${p.namn === 'Ek' && k === 'Brevkniv' ? ' ny' : ''}"></td>`;
+  }).join('')}</tr>`;
+});
+foremal.forEach((f, r) => {
+  html += `<tr class="${r === 0 ? 'gränsrad' : ''}"><th class="radhuvud">${svg(f)}<span>${f}</span></th>${platser.map(pl => {
+    const v = lage[`${f}|${pl}`] || '';
+    return `<td class="cell ${v}"></td>`;
+  }).join('')}<td class="tom" colspan="3"></td></tr>`;
+});
+document.getElementById('rutnat').innerHTML = html;
+</script>
+</body>
+</html>

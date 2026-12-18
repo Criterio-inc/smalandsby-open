@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 260" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfdde0"/>
+      <stop offset=".55" stop-color="#f3dcc0"/>
+      <stop offset="1" stop-color="#f6e9d6"/>
+    </linearGradient>
+    <linearGradient id="vatten" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9d6bd"/>
+      <stop offset="1" stop-color="#a9bcbc"/>
+    </linearGradient>
+    <filter id="mjuk"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="dis"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="390" height="260" fill="url(#himmel)"/>
+  <circle cx="215" cy="150" r="9" fill="#fbecc8"/>
+  <g filter="url(#mjuk)" fill="#a7b49c" opacity=".7">
+    <path d="M0 165 Q30 140 60 158 Q90 132 120 156 L140 156 L148 128 L152 112 L156 128 L164 156 Q200 140 240 160 L240 175 L0 175Z"/>
+  </g>
+  <rect y="165" width="390" height="95" fill="url(#vatten)"/>
+  <ellipse cx="160" cy="170" rx="180" ry="10" fill="#fff" opacity=".55" filter="url(#dis)"/>
+  <g filter="url(#mjuk)">
+    <path d="M262 92 L330 70 L390 92 L390 186 L262 186Z" fill="#a84a3a"/>
+    <path d="M254 96 L330 62 L398 96" fill="none" stroke="#5c4a40" stroke-width="7"/>
+    <rect x="300" y="118" width="16" height="20" fill="#f4ede1"/>
+    <circle cx="268" cy="176" r="38" fill="none" stroke="#6e5644" stroke-width="5"/>
+    <path d="M268 138v76M230 176h76M241 149l54 54M295 149l-54 54" stroke="#6e5644" stroke-width="2.5"/>
+    <rect x="150" y="168" width="110" height="7" fill="#7c6656"/>
+  </g>
+  <g filter="url(#mjuk)" stroke="#f4efe6" stroke-width="4" opacity=".9">
+    <path d="M22 0 L18 200M368 0 L372 120"/>
+  </g>
+  <g filter="url(#mjuk)" fill="#8fa77a" opacity=".55">
+    <circle cx="20" cy="40" r="24"/><circle cx="40" cy="70" r="20"/><circle cx="370" cy="30" r="22"/>
+  </g>
+</svg>

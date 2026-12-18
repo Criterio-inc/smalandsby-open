@@ -1,0 +1,117 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: var(--brod); -webkit-font-smoothing: antialiased; }
+
+.app { position: relative; max-width: 430px; min-height: 100vh; margin: 0 auto; padding: 18px 16px 14px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.dekor { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.app > *:not(.dekor) { position: relative; z-index: 1; }
+
+.fallnr { font-family: var(--rubrik); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--rubrik); font-size: 27px; line-height: 1.1; margin: 2px 0 6px; font-weight: 500; }
+.ingress { font-size: 14px; line-height: 1.4; color: var(--dimtext); }
+
+.misstankta { display: flex; justify-content: space-between; gap: 8px; }
+.person { flex: 1; text-align: center; }
+.ansikte { width: 64px; height: 64px; display: block; margin: 0 auto 4px; border-radius: var(--portrattform); background: var(--portrattbg); border: var(--portrattram); }
+.ansikte .oga { fill: var(--oga); }
+.ansikte .mun { stroke: var(--oga); stroke-width: 1.4; stroke-linecap: round; }
+.person figcaption b { display: block; font-size: 14px; font-family: var(--rubrik); font-weight: 500; }
+.person figcaption span { font-size: 11px; color: var(--dimtext); }
+
+.rutnat-ram { background: var(--yta); border-radius: var(--radie); padding: 8px; border: var(--ytram); box-shadow: var(--skugga); }
+.rutnat { border-collapse: collapse; margin: 0 auto; }
+.rutnat th { font-weight: 500; }
+.kolhuvud { height: 70px; vertical-align: bottom; padding-bottom: 4px; }
+.kolhuvud div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.kolhuvud span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; color: var(--dimtext); }
+.radhuvud { text-align: right; padding-right: 6px; font-size: 13px; white-space: nowrap; font-family: var(--rubrik); }
+.radhuvud .ikon { vertical-align: middle; margin-right: 4px; }
+.radhuvud span { font-family: var(--brod); font-size: 12px; color: var(--dimtext); }
+.ikon { width: 18px; height: 18px; color: var(--accent); }
+.cell { width: 37px; height: 37px; border: 1px solid var(--linje); position: relative; background: var(--cellbg); }
+.cell.gräns, .kolhuvud.gräns { border-left: 2.5px solid var(--grans); }
+.gränsrad td.cell, .gränsrad th { border-top: 2.5px solid var(--grans); }
+.tom { border: none; }
+.cell.kryss::after { content: '✕'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; color: var(--kryss); font-family: var(--brod); }
+.cell.bock { background: var(--bockbg); }
+.cell.bock::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; font-weight: 700; color: var(--bock); }
+.cell.ny { box-shadow: inset 0 0 0 2px var(--accent); }
+
+.vittnen { display: flex; flex-direction: column; gap: 7px; }
+.kort { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; background: var(--kortbg); border-radius: var(--radie); border: var(--ytram); font-size: 14px; line-height: 1.35; }
+.kort.klart { opacity: .55; }
+.kort.klart p { text-decoration: var(--klartstreck); }
+.kort.aktivt { box-shadow: var(--aktivskugga); }
+.nr { font-family: var(--rubrik); color: var(--accent); min-width: 14px; }
+
+.verktyg { display: flex; gap: 8px; margin-top: auto; }
+.verktyg button { flex: 0 0 52px; height: 48px; font-size: 20px; border-radius: var(--radie); border: var(--knappram); background: var(--knappbg); color: var(--text); font-family: var(--brod); }
+.verktyg button.vald { background: var(--accent); color: var(--pavald); border-color: var(--accent); }
+.verktyg .peka { flex: 1; font-size: 16px; font-family: var(--rubrik); background: var(--text); color: var(--bg); border: none; }
+
+/* ---------- A: Arkivet (papper och bläck) ---------- */
+[data-stil="a"] {
+  --bg: #eadfc8; --text: #2a241f; --dimtext: #6b5d4f; --accent: #a8382a; --pavald: #f6efe0;
+  --rubrik: 'Special Elite', monospace; --brod: 'Courier Prime', monospace;
+  --yta: #f6efe0; --ytram: 1px solid #cdbf9f; --radie: 2px; --skugga: 2px 3px 0 rgba(60,40,20,.12);
+  --linje: #b9a988; --grans: #2a241f; --cellbg: transparent; --kryss: #7d7062; --bock: #a8382a; --bockbg: rgba(168,56,42,.08);
+  --kortbg: #fbf7ee; --aktivskugga: 3px 4px 0 rgba(60,40,20,.18); --klartstreck: line-through;
+  --knappbg: #f6efe0; --knappram: 1px solid #b9a988;
+  --portrattform: 2px; --portrattbg: #d9cbb0; --portrattram: 5px solid #fbf7ee; --oga: #2a241f; --motiv-2: #3d4a52;
+}
+[data-stil="a"] body { background:
+  radial-gradient(circle at 20% 10%, rgba(255,255,255,.35), transparent 40%),
+  repeating-linear-gradient(0deg, rgba(120,90,50,.035) 0 1px, transparent 1px 3px), #eadfc8; }
+[data-stil="a"] .ansikte { filter: sepia(.55) contrast(1.05); box-shadow: 1px 2px 3px rgba(0,0,0,.2); }
+[data-stil="a"] .person:nth-child(1) .ansikte { transform: rotate(-3deg); }
+[data-stil="a"] .person:nth-child(2) .ansikte { transform: rotate(2deg); }
+[data-stil="a"] .person:nth-child(3) .ansikte { transform: rotate(-1deg); }
+[data-stil="a"] .kort.aktivt { transform: rotate(-.6deg); }
+[data-stil="a"] .kort.aktivt::before { content: ''; position: absolute; top: -7px; left: 40%; width: 60px; height: 14px; background: rgba(230,215,160,.75); transform: rotate(-3deg); }
+[data-stil="a"] .kort { position: relative; }
+[data-stil="a"] .fall::after { content: 'UTREDNING PÅGÅR'; position: absolute; right: 0; top: 2px; font-family: var(--rubrik); font-size: 11px; color: var(--accent); border: 1.5px solid var(--accent); padding: 2px 5px; transform: rotate(6deg); opacity: .75; }
+[data-stil="a"] .cell.kryss::after { font-size: 20px; }
+
+/* ---------- B: Sommarbyn (ljus akvarell) ---------- */
+[data-stil="b"] {
+  --bg: #f7f2e8; --text: #2f3b3a; --dimtext: #6f7b76; --accent: #c4674f; --pavald: #fff;
+  --rubrik: 'Fraunces', serif; --brod: 'Nunito', sans-serif;
+  --yta: rgba(255,255,255,.75); --ytram: none; --radie: 14px; --skugga: 0 6px 20px rgba(80,90,70,.10);
+  --linje: #e2dccd; --grans: #b8c4b4; --cellbg: #fffdf8; --kryss: #d9a594; --bock: #fff; --bockbg: #7fa38a;
+  --kortbg: rgba(255,255,255,.8); --aktivskugga: 0 0 0 2px #c4674f, 0 8px 18px rgba(196,103,79,.18); --klartstreck: none;
+  --knappbg: #fff; --knappram: none;
+  --portrattform: 50%; --portrattbg: #dfe9df; --portrattram: 3px solid #fff; --oga: #2f3b3a; --motiv-2: #5f7f95;
+}
+[data-stil="b"] .dekor { background:
+  radial-gradient(ellipse 60% 22% at 85% 3%, rgba(150,190,210,.45), transparent 70%),
+  radial-gradient(ellipse 50% 18% at 10% 6%, rgba(240,190,160,.40), transparent 70%),
+  radial-gradient(ellipse 70% 20% at 50% 100%, rgba(160,200,160,.35), transparent 70%); }
+[data-stil="b"] .fall { padding-right: 70px; }
+[data-stil="b"] .fall::after { content: ''; position: absolute; right: 0; top: 4px; width: 64px; height: 64px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='30' r='28' fill='%23e9efe4'/%3E%3Cpath d='M18 50V30l10-8 10 8v20z' fill='%23c4674f' opacity='.85'/%3E%3Cpath d='M38 50V34h12v16z' fill='%237fa38a'/%3E%3Ccircle cx='46' cy='22' r='7' fill='none' stroke='%235f7f95' stroke-width='2'/%3E%3Cpath d='M46 15v14M39 22h14' stroke='%235f7f95' stroke-width='2'/%3E%3Crect x='25' y='40' width='6' height='10' fill='%23f7f2e8'/%3E%3C/svg%3E") center/contain no-repeat; }
+[data-stil="b"] h1 { font-weight: 700; }
+[data-stil="b"] .cell { border-radius: 0; }
+[data-stil="b"] .cell.bock::after { font-size: 20px; }
+[data-stil="b"] .verktyg button { box-shadow: 0 3px 10px rgba(80,90,70,.12); }
+[data-stil="b"] .verktyg .peka { background: #2f3b3a; }
+
+/* ---------- C: Nattskiftet (mörk, lampljus) ---------- */
+[data-stil="c"] {
+  --bg: #121419; --text: #ece1c8; --dimtext: #8e8a80; --accent: #e3a548; --pavald: #121419;
+  --rubrik: 'DM Serif Display', serif; --brod: 'IBM Plex Mono', monospace;
+  --yta: rgba(30,32,38,.85); --ytram: 1px solid #2c2f37; --radie: 6px; --skugga: 0 10px 30px rgba(0,0,0,.4);
+  --linje: #2f323b; --grans: #6b5a3c; --cellbg: transparent; --kryss: #555a66; --bock: #121419; --bockbg: #e3a548;
+  --kortbg: rgba(30,32,38,.7); --aktivskugga: inset 3px 0 0 #e3a548; --klartstreck: none;
+  --knappbg: #1d2027; --knappram: 1px solid #2f323b;
+  --portrattform: 50%; --portrattbg: #1d2027; --portrattram: 1px solid #3a3d46; --oga: #121419; --motiv-2: #3a4450;
+}
+[data-stil="c"] .dekor { background:
+  radial-gradient(ellipse 80% 40% at 50% -5%, rgba(227,165,72,.22), transparent 70%),
+  radial-gradient(circle at 50% 50%, transparent 55%, rgba(0,0,0,.45)); }
+[data-stil="c"] h1 { font-size: 30px; font-weight: 400; }
+[data-stil="c"] .ansikte .hy { filter: brightness(.55) saturate(.6); }
+[data-stil="c"] .ansikte .kropp { filter: brightness(.6); }
+[data-stil="c"] .ansikte { box-shadow: 0 -6px 14px -6px rgba(227,165,72,.55) inset; }
+[data-stil="c"] .person:nth-child(3) .ansikte { border-color: #e3a548; }
+[data-stil="c"] .cell.bock::after { font-size: 20px; }
+[data-stil="c"] .verktyg .peka { background: #e3a548; color: #121419; }

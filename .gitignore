@@ -1,0 +1,11 @@
+node_modules/
+dist/
+docs/
+.env*
+.DS_Store
+stilprov/Stilprov_2
+stilprov/*.png
+stilprov/*.webp
+stilprov/*.zip
+stilprov/fall13-20-och-slutscen/
+stilprov/advent-calendar-jul01-jul24/
